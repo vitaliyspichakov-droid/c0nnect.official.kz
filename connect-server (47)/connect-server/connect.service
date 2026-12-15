@@ -1,0 +1,19 @@
+# Linux (systemd): sudo cp connect.service /etc/systemd/system/ ; поправьте пути и User ниже;
+# затем: sudo systemctl enable --now connect
+[Unit]
+Description=C0nnect messenger
+After=network-online.target
+
+[Service]
+WorkingDirectory=/opt/connect-server
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=3
+User=connect
+Environment=HOST=127.0.0.1
+NoNewPrivileges=true
+ProtectSystem=full
+ReadWritePaths=/opt/connect-server
+
+[Install]
+WantedBy=multi-user.target
